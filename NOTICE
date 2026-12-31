@@ -1,0 +1,14 @@
+byd-mcp-server
+Copyright 2026 byd-mcp-server contributors
+
+This product includes unmodified custom OData service XML files from
+SAP-samples/byd-api-samples:
+
+  https://github.com/SAP-samples/byd-api-samples
+
+  Custom OData Services/khcustomer.xml
+  Custom OData Services/khsupplier.xml
+  Custom OData Services/khpurchaseorder.xml
+
+Copyright (c) 2026 SAP SE or an SAP affiliate company. All rights reserved.
+Licensed under the Apache License, Version 2.0.
