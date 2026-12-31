@@ -35,4 +35,4 @@ The public samples do not include a customer-contract XML file, and this reposit
 
 ## Analytics open items
 
-AR open items use the built-in report `FINGLAU08_Q0002` on `ana_businessanalytics_analytics.svc` by default. Override `BYD_OPEN_ITEMS_AR_SERVICE` when a tenant exposes the same report on `fin_receivablesar_analytics.svc`. No custom XML upload is required for that report.
+AR open items use **Overdue Items Receivables** `FINDUEU04_QICP0012` on `ana_businessanalytics_analytics.svc` by default. Customer or company filters use **Details for Open Items - Customers** `FINDUEU04_Q0009`. No custom XML upload is required for those reports.

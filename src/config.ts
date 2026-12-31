@@ -53,7 +53,7 @@ export function parseConfig(env: NodeJS.Dict<string> = process.env): BydConfig {
       customerContract: optionalValue(env.BYD_SERVICE_CUSTOMER_CONTRACT) ?? "khcontract",
       openItemsArService:
         optionalValue(env.BYD_OPEN_ITEMS_AR_SERVICE) ?? "ana_businessanalytics_analytics.svc",
-      openItemsArReport: optionalValue(env.BYD_OPEN_ITEMS_AR_REPORT) ?? "FINGLAU08_Q0002",
+      openItemsArReport: optionalValue(env.BYD_OPEN_ITEMS_AR_REPORT) ?? "FINDUEU04_QICP0012",
     },
     httpHost: optionalValue(env.HOST) ?? "127.0.0.1",
     httpPort,

@@ -80,29 +80,15 @@ describe("OData URL building", () => {
     expect(eqFilter("InternalID", "O'Brien")).toBe("InternalID eq 'O''Brien'");
   });
 
-  it("builds the AR open-items filter from tenant financial config", () => {
-    const config = parseConfig({
-      BYD_COMPANY_ID: "2000",
-      BYD_SET_OF_BOOKS: "1000",
-    });
-    const filter = buildArOpenItemsFilter(config, {
+  it("builds the customer open-items filter from company and customer", () => {
+    const filter = buildArOpenItemsFilter(parseConfig({ BYD_COMPANY_ID: "2000" }), {
       customerId: "CUST1",
       keyDate: "2026-12-31",
     });
     expect(filter).toContain("PARA_COMPANY eq '2000'");
-    expect(filter).toContain("PARA_SETOFBKS eq '1000'");
-    expect(filter).toContain("PARA_IM_SUB_TYPE_C eq '1'");
-    expect(filter).toContain("PARA_KEYDATE eq datetime'2026-12-31T00:00:00'");
-    expect(filter).toContain("PARA_CUSTOMER eq 'CUST1'");
-  });
-
-  it("omits set of books from the AR filter when it is not configured", () => {
-    const filter = buildArOpenItemsFilter(parseConfig({ BYD_COMPANY_ID: "2000" }), {
-      keyDate: "2026-12-31",
-    });
-    expect(filter).toContain("PARA_COMPANY eq '2000'");
+    expect(filter).toContain("PARA_BP_ROB_01 eq 'CUST1'");
+    expect(filter).toContain("PARA_IN eq datetime'2026-12-31T00:00:00'");
     expect(filter).not.toContain("PARA_SETOFBKS");
-    expect(filter).not.toContain("PARA_CUSTOMER");
   });
 
   it("omits the company filter when BYD_COMPANY_ID is not set", () => {
@@ -111,7 +97,7 @@ describe("OData URL building", () => {
     });
     expect(filter).not.toContain("PARA_COMPANY");
     expect(filter).not.toContain("PARA_SETOFBKS");
-    expect(filter).toContain("PARA_IM_SUB_TYPE_C eq '1'");
-    expect(filter).toContain("PARA_KEYDATE eq datetime'2026-12-31T00:00:00'");
+    expect(filter).toContain("PARA_TRP_ACCT_STR_02 eq '*'");
+    expect(filter).toContain("PARA_IN eq datetime'2026-12-31T00:00:00'");
   });
 });

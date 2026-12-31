@@ -17,13 +17,18 @@ export async function listReceivablesCustomerAccounts(
   config: BydConfig,
   query: OpenItemsQuery,
 ): Promise<{ accounts: ReceivablesAccount[]; source: string }> {
-  const payload = await listArOpenItems(client, config, {
-    ...query,
-    top: query.top ?? 100,
-  });
+  const payload = await listArOpenItems(
+    client,
+    config,
+    {
+      ...query,
+      top: query.top ?? 100,
+    },
+    { detail: true },
+  );
   return {
     accounts: groupReceivablesAccounts(asResults(payload), query.customerId),
-    source: "FINGLAU08_Q0002",
+    source: "FINDUEU04_Q0009",
   };
 }
 
@@ -32,19 +37,20 @@ export async function getReceivablesCustomerAccount(
   config: BydConfig,
   customerId: string,
   query: Omit<OpenItemsQuery, "customerId"> = {},
-): Promise<{ account: ReceivablesAccount; openItems: Record<string, unknown>[] }> {
-  const payload = await listArOpenItems(client, config, {
-    ...query,
-    customerId,
-    top: query.top ?? 100,
-  });
+): Promise<{ account: ReceivablesAccount | null; openItems: Record<string, unknown>[] }> {
+  const payload = await listArOpenItems(
+    client,
+    config,
+    {
+      ...query,
+      customerId,
+      top: query.top ?? 100,
+    },
+    { detail: true },
+  );
   const openItems = asResults(payload).filter((row) => matchesCustomer(row, customerId));
   const accounts = groupReceivablesAccounts(openItems, customerId);
-  const account = accounts[0];
-  if (!account) {
-    throw new Error(`No receivables customer account found for ${customerId} on the AR open-items report.`);
-  }
-  return { account, openItems };
+  return { account: accounts[0] ?? null, openItems };
 }
 
 export function groupReceivablesAccounts(
@@ -58,23 +64,23 @@ export function groupReceivablesAccounts(
       continue;
     }
     const id =
-      stringField(row, "CBUS_PART_UUID") ??
-      stringField(row, "COED_PARTNER_C") ??
-      stringField(row, "TBUS_PART_UUID");
+      stringField(row, "CIM_BP_UUID") ??
+      stringField(row, "TIM_BP_UUID") ??
+      stringField(row, "CIM_B_BTD_ID");
     if (!id) {
       continue;
     }
 
     const current = grouped.get(id) ?? {
       customerId: id,
-      customerName: stringField(row, "TBUS_PART_UUID"),
-      businessPartnerUuid: stringField(row, "CBUS_PART_UUID"),
+      customerName: stringField(row, "TIM_BP_UUID"),
+      businessPartnerUuid: stringField(row, "CIM_BP_UUID"),
       openItemCount: 0,
       openAmount: 0,
-      currency: stringField(row, "RCOPEN_CURRLIT"),
+      currency: stringField(row, "RCOPEN_ITEM_AMOUNT"),
     };
     current.openItemCount += 1;
-    current.openAmount += numberField(row, "KCOPEN_CURRLIT") ?? 0;
+    current.openAmount += numberField(row, "KCOPEN_ITEM_AMOUNT") ?? 0;
     grouped.set(id, current);
   }
 
@@ -83,8 +89,8 @@ export function groupReceivablesAccounts(
 
 function matchesCustomer(row: Record<string, unknown>, customerId: string): boolean {
   return (
-    stringField(row, "CBUS_PART_UUID") === customerId ||
-    stringField(row, "COED_PARTNER_C") === customerId ||
-    stringField(row, "TBUS_PART_UUID") === customerId
+    stringField(row, "CIM_BP_UUID") === customerId ||
+    stringField(row, "TIM_BP_UUID") === customerId ||
+    stringField(row, "CIM_B_BTD_ID") === customerId
   );
 }

@@ -24,8 +24,8 @@ Customer accounts in this server means **both**:
 
 | Tool | Inputs | ByD read |
 | --- | --- | --- |
-| `list_receivables_customer_accounts` | `customerId?`, `keyDate?`, `top?`, `skip?` | Groups `FINGLAU08_Q0002` rows into customer accounts |
-| `get_receivables_customer_account` | `customerId`, `keyDate?`, `top?` | Same report, one customer, with open items |
+| `list_receivables_customer_accounts` | `customerId?`, `keyDate?`, `top?`, `skip?` | Groups `FINDUEU04_Q0009` rows into customer accounts. Empty results are valid. |
+| `get_receivables_customer_account` | `customerId`, `keyDate?`, `top?` | Same detail report, one customer, with open items. Empty results are valid. |
 
 ## Suppliers
 
@@ -45,7 +45,7 @@ Customer accounts in this server means **both**:
 
 | Tool | Inputs | ByD read |
 | --- | --- | --- |
-| `list_ar_open_items` | `customerId?`, `keyDate?`, `top?`, `skip?` | `RPFINGLAU08_Q0002QueryResults` with a fixed `$select`, subtype `1`, and key date. Company and set of books are added only when `BYD_COMPANY_ID` and `BYD_SET_OF_BOOKS` are set. |
+| `list_ar_open_items` | `customerId?`, `keyDate?`, `top?`, `skip?` | `RPFINDUEU04_QICP0012QueryResults` with a fixed `$select`. Customer or company filters use `RPFINDUEU04_Q0009QueryResults`. No set-of-books parameter. Empty results are valid. |
 
 AP open items are out of scope for v1.
 

@@ -14,8 +14,8 @@ The server reads configuration from environment variables only. Copy [`.env.exam
 
 | Variable | Purpose |
 | --- | --- |
-| `BYD_COMPANY_ID` | Company ID used as `PARA_COMPANY` when configured. Without it, the open-items query does not filter by company. Partner-demo `1000` is not a default. |
-| `BYD_SET_OF_BOOKS` | Set of books used as `PARA_SETOFBKS` when configured. Leave empty rather than inventing a value. Partner-demo `7000` is not a default. Report `$metadata` still marks `PARA_SETOFBKS` mandatory, so an empty result can mean the tenant needs this value. |
+| `BYD_COMPANY_ID` | Company ID used as `PARA_COMPANY` on the customer open-items detail report when configured. Without it, the default overdue-items query does not filter by company. Partner-demo `1000` is not a default. |
+| `BYD_SET_OF_BOOKS` | Unused by the overdue-items reports. Those reports have no set-of-books parameter. |
 
 ## Access mode and service names
 
@@ -28,7 +28,7 @@ The server reads configuration from environment variables only. Copy [`.env.exam
 | `BYD_SERVICE_PURCHASE_ORDER` | `khpurchaseorder` | Purchase-order service. |
 | `BYD_SERVICE_CUSTOMER_CONTRACT` | `khcontract` | Customer-contract service. Root collection is `CustomerContractCollection`. |
 | `BYD_OPEN_ITEMS_AR_SERVICE` | `ana_businessanalytics_analytics.svc` | AR analytics container. Override with `fin_receivablesar_analytics.svc` when that work-center service is the assigned path. |
-| `BYD_OPEN_ITEMS_AR_REPORT` | `FINGLAU08_Q0002` | AR open-items report ID. |
+| `BYD_OPEN_ITEMS_AR_REPORT` | `FINDUEU04_QICP0012` | Overdue Items Receivables report ID. Customer or company filters use `FINDUEU04_Q0009`. |
 
 v1 reads these separate services. Override the `kh*` names after a tenant publishes renamed read-only services such as `bydmcp_customer_ro`. A combined customer/supplier/PO/contract endpoint is out of scope for this release.
 
@@ -43,6 +43,6 @@ v1 reads these separate services. Override the `kh*` names after a tenant publis
 
 Docs assume a dedicated business user with HTTP Basic auth. Analytics OData is documented by SAP as business-user only. Communication users are out of scope until they are proven on the target tenant.
 
-Every AR open-items query sends an explicit `$select` with a small set of characteristics and key figures. Without `$select`, ByD can reject the report with `TOO_MANY_DRILL_DOWN_OBJECTS`. When `BYD_COMPANY_ID` is set, the query also filters `PARA_COMPANY`.
+Every AR open-items query sends an explicit `$select`. Empty results are valid. When `BYD_COMPANY_ID` or a customer ID is set, the client reads `FINDUEU04_Q0009` and can filter `PARA_COMPANY` and `PARA_BP_ROB_01`. These reports have no set-of-books parameter.
 
 The MCP caller never receives ByD credentials. A later AWS deploy still needs its own caller authentication in front of the MCP URL.
