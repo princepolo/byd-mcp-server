@@ -7,7 +7,7 @@ export interface ServiceNameMap {
   customer: string;
   supplier: string;
   purchaseOrder: string;
-  customerContract: string | undefined;
+  customerContract: string;
   openItemsArService: string;
   openItemsArReport: string;
 }
@@ -50,7 +50,7 @@ export function parseConfig(env: NodeJS.Dict<string> = process.env): BydConfig {
       customer: optionalValue(env.BYD_SERVICE_CUSTOMER) ?? "khcustomer",
       supplier: optionalValue(env.BYD_SERVICE_SUPPLIER) ?? "khsupplier",
       purchaseOrder: optionalValue(env.BYD_SERVICE_PURCHASE_ORDER) ?? "khpurchaseorder",
-      customerContract: optionalValue(env.BYD_SERVICE_CUSTOMER_CONTRACT),
+      customerContract: optionalValue(env.BYD_SERVICE_CUSTOMER_CONTRACT) ?? "khcontract",
       openItemsArService:
         optionalValue(env.BYD_OPEN_ITEMS_AR_SERVICE) ?? "fin_receivablesar_analytics.svc",
       openItemsArReport: optionalValue(env.BYD_OPEN_ITEMS_AR_REPORT) ?? "FINGLAU08_Q0002",
@@ -109,10 +109,7 @@ export function publicConfigView(config: BydConfig): Record<string, unknown> {
     setOfBooks: config.setOfBooks ?? null,
     language: config.language,
     accessMode: config.accessMode,
-    services: {
-      ...config.services,
-      customerContract: config.services.customerContract ?? null,
-    },
+    services: config.services,
     tenantConfigured: tenantConfigured(config),
     financialsConfigured: financialsConfigured(config),
   };

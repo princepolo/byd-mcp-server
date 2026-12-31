@@ -8,9 +8,10 @@ The server exposes Streamable HTTP tools that issue **GET** requests only. It ca
 - Receivables customer accounts, derived from the AR open-items report
 - Suppliers
 - Purchase orders
+- Customer contracts (`khcontract` / `CustomerContractCollection`)
 - Accounts-receivable open items (`FINGLAU08_Q0002`)
 
-Customer-contract tools are present and return a clear configuration error until a tenant XML exists.
+v1 uses these separate custom services. A combined endpoint is planned for a later release.
 
 ## Read-only promise
 

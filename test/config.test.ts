@@ -17,7 +17,7 @@ describe("config parsing", () => {
     expect(config.services.customer).toBe("khcustomer");
     expect(config.services.supplier).toBe("khsupplier");
     expect(config.services.purchaseOrder).toBe("khpurchaseorder");
-    expect(config.services.customerContract).toBeUndefined();
+    expect(config.services.customerContract).toBe("khcontract");
     expect(config.services.openItemsArService).toBe("fin_receivablesar_analytics.svc");
     expect(config.services.openItemsArReport).toBe("FINGLAU08_Q0002");
     expect(config.host).toBeUndefined();

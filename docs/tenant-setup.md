@@ -10,6 +10,7 @@ Create a business user used only by this MCP server. Assign at least:
 - Business Partner Data → Accounts (`BPM_ACCOUNTS`) for customers
 - Business Partner Data → Suppliers (`BPM_SUPPLIERSCENTRAL`) for suppliers
 - Purchase Requests and Orders → Purchase Orders (`SRM_PURCHASEORDERS`)
+- The work-center view bound to the customer-contract service `khcontract`
 - Receivables, including the **Accounts Receivable - Open Items** report (`FINGLAU08_Q0002`)
 
 Analytics OData is documented as business-user only. Use Basic auth with this user's ID and password.
@@ -23,9 +24,11 @@ Analytics OData is documented as business-user only. Use Basic auth with this us
 
 Those sample files are writable. See [`odata/README.md`](../odata/README.md) for the later read-only download path.
 
-Customer-contract XML is not in this repository. Model that service on the tenant, download it, then set `BYD_SERVICE_CUSTOMER_CONTRACT`.
+Customer-contract XML is not in this repository. v1 reads the existing tenant service `khcontract` (`CustomerContractCollection`). Set `BYD_SERVICE_CUSTOMER_CONTRACT` only when a tenant uses another name.
 
-AR open items need no XML upload. Confirm the report is assigned to a work center the business user can open.
+AR open items need no XML upload. Confirm the report is assigned to a work center the business user can open. Company ID and set of books are both required. Do not invent a set of books.
+
+v1 uses the separate services `khcustomer`, `khsupplier`, `khpurchaseorder`, and `khcontract`. A combined endpoint is a later release.
 
 ## 3. Record tenant settings
 
