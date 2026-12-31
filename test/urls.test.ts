@@ -60,6 +60,20 @@ describe("OData URL building", () => {
 
     const customMetadata = customMetadataUrl("my123456.sapbydesign.com", "khpurchaseorder", "en");
     expect(customMetadata).toContain("/sap/byd/odata/cust/v1/khpurchaseorder/$metadata?");
+
+    const contractUrl = customCollectionUrl(
+      "my123456.sapbydesign.com",
+      "khcontract",
+      "CustomerContractCollection",
+      {
+        filter: eqFilter("BuyerID", "EXT1"),
+        select: ["ID", "BuyerID", "UUID"],
+        top: 20,
+        language: "en",
+      },
+    );
+    expect(contractUrl).toContain("/sap/byd/odata/cust/v1/khcontract/CustomerContractCollection?");
+    expect(contractUrl).toContain("%24filter=BuyerID%20eq%20%27EXT1%27");
   });
 
   it("escapes quotes in OData string filters", () => {

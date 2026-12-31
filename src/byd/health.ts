@@ -40,6 +40,10 @@ export async function healthCheck(client: ODataClient, config: BydConfig): Promi
       url: customMetadataUrl(config.host, config.services.purchaseOrder, config.language),
     },
     {
+      name: config.services.customerContract,
+      url: customMetadataUrl(config.host, config.services.customerContract, config.language),
+    },
+    {
       name: `${config.services.openItemsArService}/${config.services.openItemsArReport}`,
       url: analyticsMetadataUrl(
         config.host,
@@ -49,13 +53,6 @@ export async function healthCheck(client: ODataClient, config: BydConfig): Promi
       ),
     },
   ];
-
-  if (config.services.customerContract) {
-    checks.push({
-      name: config.services.customerContract,
-      url: customMetadataUrl(config.host, config.services.customerContract, config.language),
-    });
-  }
 
   const results = [];
   for (const check of checks) {

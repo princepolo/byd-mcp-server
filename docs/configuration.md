@@ -26,11 +26,11 @@ The server reads configuration from environment variables only. Copy [`.env.exam
 | `BYD_SERVICE_CUSTOMER` | `khcustomer` | Accounts master-data service. |
 | `BYD_SERVICE_SUPPLIER` | `khsupplier` | Supplier service. |
 | `BYD_SERVICE_PURCHASE_ORDER` | `khpurchaseorder` | Purchase-order service. |
-| `BYD_SERVICE_CUSTOMER_CONTRACT` | empty | Leave empty until tenant XML exists. |
+| `BYD_SERVICE_CUSTOMER_CONTRACT` | `khcontract` | Customer-contract service. Root collection is `CustomerContractCollection`. |
 | `BYD_OPEN_ITEMS_AR_SERVICE` | `fin_receivablesar_analytics.svc` | AR analytics container. |
 | `BYD_OPEN_ITEMS_AR_REPORT` | `FINGLAU08_Q0002` | AR open-items report ID. |
 
-Override the `kh*` names after a tenant publishes renamed read-only services such as `bydmcp_customer_ro`.
+v1 reads these separate services. Override the `kh*` names after a tenant publishes renamed read-only services such as `bydmcp_customer_ro`. A combined customer/supplier/PO/contract endpoint is out of scope for this release.
 
 ## HTTP bind
 

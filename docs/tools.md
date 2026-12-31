@@ -51,10 +51,10 @@ AP open items are out of scope for v1.
 
 ## Customer contracts
 
-| Tool | v1 behavior |
-| --- | --- |
-| `search_customer_contracts` | Returns a service-not-configured error until tenant XML exists |
-| `get_customer_contract` | Same |
+| Tool | Inputs | ByD read |
+| --- | --- | --- |
+| `search_customer_contracts` | `id?`, `customerId?`, `top?`, `skip?` | `khcontract` / `CustomerContractCollection`, filtered by `ID` and `BuyerID` |
+| `get_customer_contract` | `id` | Header plus `CustomerContractInvoiceSchedule/CustomerContractToBeScheduledItem` when present |
 
 ## Example questions
 
@@ -62,3 +62,4 @@ AP open items are out of scope for v1.
 - Show purchase order 450001 and its items.
 - List AR open items for company and set of books as of today.
 - Which receivables customer accounts currently have open items?
+- Which customer contracts belong to buyer EXT12345679?

@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
-import { assertCustomerContractConfigured } from "../byd/contracts.js";
+import { getCustomerContract, searchCustomerContracts } from "../byd/contracts.js";
 import { getCustomerAccount, searchCustomerAccounts } from "../byd/customers.js";
 import { healthCheck } from "../byd/health.js";
 import { listArOpenItems } from "../byd/open-items.js";
@@ -162,26 +162,26 @@ export function createBydMcpServer(config: BydConfig, client = new ODataClient(c
     "search_customer_contracts",
     {
       description:
-        "Search customer contracts. Stubbed until tenant XML exists. Returns a service-not-configured error in v1.",
+        "Search customer contracts from CustomerContractCollection on the configured khcontract service.",
       inputSchema: z.object({
-        id: z.string().optional(),
-        customerId: z.string().optional(),
+        id: z.string().optional().describe("Exact customer contract ID."),
+        customerId: z.string().optional().describe("Exact buyer / customer ID (BuyerID)."),
         ...pageFields,
       }),
     },
-    async () => runTool(async () => assertCustomerContractConfigured(config)),
+    async (input) => runTool(() => searchCustomerContracts(client, config, input)),
   );
 
   server.registerTool(
     "get_customer_contract",
     {
       description:
-        "Get one customer contract. Stubbed until tenant XML exists. Returns a service-not-configured error in v1.",
+        "Get one customer contract by ID, including invoice-schedule items when the tenant exposes them.",
       inputSchema: z.object({
         id: z.string().describe("Customer contract ID."),
       }),
     },
-    async () => runTool(async () => assertCustomerContractConfigured(config)),
+    async ({ id }) => runTool(() => getCustomerContract(client, config, id)),
   );
 
   return server;

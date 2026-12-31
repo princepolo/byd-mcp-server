@@ -31,7 +31,7 @@ Until that tenant download exists, first bring-up can use the sample service nam
 
 ## Customer contracts
 
-The public samples do not include a customer-contract service. That XML must be modeled and downloaded from a ByD tenant. Until then, set `BYD_SERVICE_CUSTOMER_CONTRACT` only after the service exists, and expect the contract tools to stay stubbed in this v1.
+The public samples do not include a customer-contract XML file, and this repository does not ship one. v1 reads the tenant service named by `BYD_SERVICE_CUSTOMER_CONTRACT`, which defaults to `khcontract`. That service exposes `CustomerContractCollection`.
 
 ## Analytics open items
 
