@@ -9,7 +9,7 @@ The server exposes Streamable HTTP tools that issue **GET** requests only. It ca
 - Suppliers
 - Purchase orders
 - Customer contracts (`khcontract` / `CustomerContractCollection`)
-- Accounts-receivable open items (`FINGLAU08_Q0002`)
+- Accounts-receivable open items (`FINDUEU04_QICP0012`, with `FINDUEU04_Q0009` for customer or company filters)
 
 v1 uses these separate custom services. A combined endpoint is planned for a later release.
 
@@ -25,7 +25,7 @@ The sample XML in [`odata/`](odata/README.md) is still **writable in ByD**. A GE
 - MCP `tools/list` and `health_check` configuration reporting
 - GET-only guard, config parsing, and OData URL building
 
-Live reads need the tenant hostname, a dedicated business user, and for AR tools the company ID and set of books. This repository does not contain credentials and does not call a live tenant.
+Live reads need the tenant hostname and a dedicated business user. For AR tools, company ID is sent only when `BYD_COMPANY_ID` is configured. The overdue-items reports have no set-of-books parameter. Empty AR results are valid. This repository does not contain credentials and does not call a live tenant.
 
 ## Quick start
 
@@ -42,7 +42,7 @@ The MCP endpoint is `http://127.0.0.1:3000/mcp`. `GET /healthz` is a process hea
 
 ## Configuration
 
-All secrets come from environment variables. See [docs/configuration.md](docs/configuration.md) and [`.env.example`](.env.example).
+All secrets come from environment variables. See [docs/configuration.md](docs/configuration.md), [`.env.example`](.env.example), and [AGENTS.md](AGENTS.md). Do not commit real tenant values.
 
 ## Tenant setup
 

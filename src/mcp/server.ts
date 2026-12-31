@@ -116,12 +116,12 @@ export function createBydMcpServer(config: BydConfig, client = new ODataClient(c
     "list_ar_open_items",
     {
       description:
-        "List accounts-receivable open items from analytics report FINGLAU08_Q0002. Requires company and set of books. AP open items are out of scope.",
+        "List overdue receivable items from analytics report FINDUEU04_QICP0012. When a customer or company filter is present, reads FINDUEU04_Q0009 instead. Empty results are valid. AP open items are out of scope.",
       inputSchema: z.object({
         customerId: z
           .string()
           .optional()
-          .describe("Optional customer / partner ID. Maps to COED_PARTNER_C; confirm on the tenant."),
+          .describe("Optional customer ID. Uses the customer open-items detail report when set."),
         keyDate: z.string().optional().describe("As-of date, YYYY-MM-DD. Defaults to today."),
         ...pageFields,
       }),
@@ -147,7 +147,7 @@ export function createBydMcpServer(config: BydConfig, client = new ODataClient(c
     "get_receivables_customer_account",
     {
       description:
-        "Get one receivables customer account and its AR open items from report FINGLAU08_Q0002.",
+        "Get one receivables customer account and its open items. Empty results are valid.",
       inputSchema: z.object({
         customerId: z.string().describe("Customer / partner ID used on the AR open-items report."),
         keyDate: z.string().optional().describe("As-of date, YYYY-MM-DD. Defaults to today."),

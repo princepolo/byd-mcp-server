@@ -3,29 +3,36 @@ import { requireFinancials, requireTenant } from "../config.js";
 import type { ODataClient } from "../odata/client.js";
 import { analyticsQueryUrl, eqFilter } from "../odata/urls.js";
 
+export const AR_OVERDUE_REPORT = "FINDUEU04_QICP0012";
+export const AR_OPEN_ITEM_DETAIL_REPORT = "FINDUEU04_Q0009";
+
+// Overdue Items Receivables. Always selected explicitly.
 export const AR_OPEN_ITEM_SELECT = [
-  "CBUS_PART_UUID",
-  "TBUS_PART_UUID",
-  "FCCRL_CURRLIT",
-  "CCOMPANY_UUID",
-  "TCOMPANY_UUID",
-  "CIM_DUN_LEVEL",
-  "CSP_CDT_M_DATE",
+  "CIM_B_BTD_ID",
   "CSP_CDT_F_DATE",
-  "FCOPEN_CURRLIT",
-  "CFISCAL_YEAR_ID",
-  "CACC_PERIOD_ID",
-  "CPOSTING_DATE",
-  "COED_PARTNER_C",
-  "COED_REF_F_ID",
-  "COED_OBJ_TC_C",
-  "TOED_OBJ_TC_C",
-  "COED_CREA_DATE",
-  "CIM_OP_IT_STAT",
-  "TIM_OP_IT_STAT",
-  "KCCRL_CURRLIT",
-  "KCOPEN_CURRLIT",
-  "RCOPEN_CURRLIT",
+  "KCOVERDUE_DAYS",
+  "FCOVERDUE_DAYS",
+  "KCOPEN_ITEM_AMOUNT",
+  "FCOPEN_ITEM_AMOUNT",
+  "UCOPEN_ITEM_AMOUNT",
+  "RCOPEN_ITEM_AMOUNT",
+  "KCDUN_LVL",
+  "FCDUN_LVL",
+];
+
+// Details for Open Items - Customers. Used when filtering by customer or company.
+export const AR_OPEN_ITEM_DETAIL_SELECT = [
+  "CIM_BP_UUID",
+  "TIM_BP_UUID",
+  "CCOMP_UUID",
+  "TCOMP_UUID",
+  "CIM_B_BTD_ID",
+  "CSP_CDT_F_DATE",
+  "KCOPEN_ITEM_AMOUNT",
+  "FCOPEN_ITEM_AMOUNT",
+  "UCOPEN_ITEM_AMOUNT",
+  "RCOPEN_ITEM_AMOUNT",
+  "CIM_DUN_LEVEL",
 ];
 
 export interface OpenItemsQuery {
@@ -35,39 +42,78 @@ export interface OpenItemsQuery {
   skip?: number | undefined;
 }
 
-export function buildArOpenItemsFilter(config: BydConfig, query: OpenItemsQuery): string {
-  const { companyId, setOfBooks } = requireFinancials(config);
+export interface ArOpenItemsPlan {
+  reportId: string;
+  select: string[];
+  filter: string;
+  orderby: string;
+}
+
+export function planArOpenItemsQuery(
+  config: BydConfig,
+  query: OpenItemsQuery,
+  options: { detail?: boolean } = {},
+): ArOpenItemsPlan {
+  const { companyId } = requireFinancials(config);
   const keyDate = normalizeKeyDate(query.keyDate);
-  const partner = query.customerId ? eqFilter("COED_PARTNER_C", query.customerId) : "COED_PARTNER_C eq '*'";
-  return [
-    eqFilter("PARA_COMPANY", companyId),
-    eqFilter("PARA_SETOFBKS", setOfBooks),
-    "PARA_IM_SUB_TYPE_C eq '1'",
-    `PARA_KEYDATE eq datetime'${keyDate}'`,
-    partner,
-  ].join(" and ");
+  const useDetail = Boolean(options.detail || query.customerId || companyId);
+
+  if (useDetail) {
+    const filters = [
+      `PARA_IN eq datetime'${keyDate}'`,
+      `BYD_P_CURDATE eq datetime'${keyDate}'`,
+    ];
+    if (companyId) {
+      filters.unshift(eqFilter("PARA_COMPANY", companyId));
+    }
+    if (query.customerId) {
+      filters.push(eqFilter("PARA_BP_ROB_01", query.customerId));
+    }
+    return {
+      reportId: AR_OPEN_ITEM_DETAIL_REPORT,
+      select: AR_OPEN_ITEM_DETAIL_SELECT,
+      filter: filters.join(" and "),
+      orderby: "CIM_BP_UUID desc",
+    };
+  }
+
+  const filters = [
+    "PARA_TRP_ACCT_STR_02 eq '*'",
+    `PARA_IN eq datetime'${keyDate}'`,
+    `BYD_P_CURDATE eq datetime'${keyDate}'`,
+  ];
+  if (query.customerId) {
+    filters.push(eqFilter("PARA_BP_STR_02", query.customerId));
+  }
+  return {
+    reportId: config.services.openItemsArReport || AR_OVERDUE_REPORT,
+    select: AR_OPEN_ITEM_SELECT,
+    filter: filters.join(" and "),
+    orderby: "CIM_B_BTD_ID desc",
+  };
+}
+
+export function buildArOpenItemsFilter(config: BydConfig, query: OpenItemsQuery): string {
+  return planArOpenItemsQuery(config, query).filter;
 }
 
 export async function listArOpenItems(
   client: ODataClient,
   config: BydConfig,
   query: OpenItemsQuery,
+  options: { detail?: boolean } = {},
 ): Promise<unknown> {
   const { host } = requireTenant(config);
-  const url = analyticsQueryUrl(
-    host,
-    config.services.openItemsArService,
-    config.services.openItemsArReport,
-    {
-      filter: buildArOpenItemsFilter(config, query),
-      select: AR_OPEN_ITEM_SELECT,
-      top: query.top,
-      skip: query.skip,
-      inlineCount: true,
-      orderby: "COED_PARTNER_C desc",
-      language: config.language,
-    },
-  );
+  const plan = planArOpenItemsQuery(config, query, options);
+  const url = analyticsQueryUrl(host, config.services.openItemsArService, plan.reportId, {
+    filter: plan.filter,
+    select: plan.select,
+    top: query.top,
+    skip: query.skip,
+    inlineCount: true,
+    orderby: plan.orderby,
+    language: config.language,
+  });
   return client.getJson(url);
 }
 

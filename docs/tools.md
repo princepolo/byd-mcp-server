@@ -24,8 +24,8 @@ Customer accounts in this server means **both**:
 
 | Tool | Inputs | ByD read |
 | --- | --- | --- |
-| `list_receivables_customer_accounts` | `customerId?`, `keyDate?`, `top?`, `skip?` | Groups `FINGLAU08_Q0002` rows into customer accounts |
-| `get_receivables_customer_account` | `customerId`, `keyDate?`, `top?` | Same report, one customer, with open items |
+| `list_receivables_customer_accounts` | `customerId?`, `keyDate?`, `top?`, `skip?` | Groups `FINDUEU04_Q0009` rows into customer accounts. Empty results are valid. |
+| `get_receivables_customer_account` | `customerId`, `keyDate?`, `top?` | Same detail report, one customer, with open items. Empty results are valid. |
 
 ## Suppliers
 
@@ -45,7 +45,7 @@ Customer accounts in this server means **both**:
 
 | Tool | Inputs | ByD read |
 | --- | --- | --- |
-| `list_ar_open_items` | `customerId?`, `keyDate?`, `top?`, `skip?` | `RPFINGLAU08_Q0002QueryResults` with company, set of books, subtype `1`, and key date |
+| `list_ar_open_items` | `customerId?`, `keyDate?`, `top?`, `skip?` | `RPFINDUEU04_QICP0012QueryResults` with a fixed `$select`. Customer or company filters use `RPFINDUEU04_Q0009QueryResults`. No set-of-books parameter. Empty results are valid. |
 
 AP open items are out of scope for v1.
 
@@ -60,6 +60,6 @@ AP open items are out of scope for v1.
 
 - Which customer accounts match InternalID 1000?
 - Show purchase order 450001 and its items.
-- List AR open items for company and set of books as of today.
+- List AR open items for the configured company as of today.
 - Which receivables customer accounts currently have open items?
 - Which customer contracts belong to buyer EXT12345679?

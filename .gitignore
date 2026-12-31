@@ -4,5 +4,6 @@ coverage/
 .env
 .env.local
 .env.*.local
+.gitleaks-tenant.toml
 *.log
 .DS_Store
