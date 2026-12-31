@@ -93,6 +93,15 @@ describe("OData URL building", () => {
     expect(filter).toContain("PARA_SETOFBKS eq '1000'");
     expect(filter).toContain("PARA_IM_SUB_TYPE_C eq '1'");
     expect(filter).toContain("PARA_KEYDATE eq datetime'2026-12-31T00:00:00'");
-    expect(filter).toContain("COED_PARTNER_C eq 'CUST1'");
+    expect(filter).toContain("PARA_CUSTOMER eq 'CUST1'");
+  });
+
+  it("omits set of books from the AR filter when it is not configured", () => {
+    const filter = buildArOpenItemsFilter(parseConfig({ BYD_COMPANY_ID: "2000" }), {
+      keyDate: "2026-12-31",
+    });
+    expect(filter).toContain("PARA_COMPANY eq '2000'");
+    expect(filter).not.toContain("PARA_SETOFBKS");
+    expect(filter).not.toContain("PARA_CUSTOMER");
   });
 });

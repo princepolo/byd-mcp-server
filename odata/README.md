@@ -35,4 +35,4 @@ The public samples do not include a customer-contract XML file, and this reposit
 
 ## Analytics open items
 
-AR open items use the built-in report `FINGLAU08_Q0002` on `fin_receivablesar_analytics.svc`. No custom XML upload is required for that report.
+AR open items use the built-in report `FINGLAU08_Q0002` on `ana_businessanalytics_analytics.svc` by default. Override `BYD_OPEN_ITEMS_AR_SERVICE` when a tenant exposes the same report on `fin_receivablesar_analytics.svc`. No custom XML upload is required for that report.

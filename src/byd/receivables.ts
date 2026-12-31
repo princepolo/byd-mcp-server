@@ -58,9 +58,9 @@ export function groupReceivablesAccounts(
       continue;
     }
     const id =
+      stringField(row, "CBUS_PART_UUID") ??
       stringField(row, "COED_PARTNER_C") ??
-      stringField(row, "TBUS_PART_UUID") ??
-      stringField(row, "CBUS_PART_UUID");
+      stringField(row, "TBUS_PART_UUID");
     if (!id) {
       continue;
     }
@@ -71,7 +71,7 @@ export function groupReceivablesAccounts(
       businessPartnerUuid: stringField(row, "CBUS_PART_UUID"),
       openItemCount: 0,
       openAmount: 0,
-      currency: stringField(row, "RCOPEN_CURRLIT") ?? stringField(row, "FCCRL_CURRLIT"),
+      currency: stringField(row, "RCOPEN_CURRLIT"),
     };
     current.openItemCount += 1;
     current.openAmount += numberField(row, "KCOPEN_CURRLIT") ?? 0;
@@ -83,8 +83,8 @@ export function groupReceivablesAccounts(
 
 function matchesCustomer(row: Record<string, unknown>, customerId: string): boolean {
   return (
+    stringField(row, "CBUS_PART_UUID") === customerId ||
     stringField(row, "COED_PARTNER_C") === customerId ||
-    stringField(row, "TBUS_PART_UUID") === customerId ||
-    stringField(row, "CBUS_PART_UUID") === customerId
+    stringField(row, "TBUS_PART_UUID") === customerId
   );
 }

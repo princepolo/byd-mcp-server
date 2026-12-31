@@ -18,7 +18,7 @@ describe("config parsing", () => {
     expect(config.services.supplier).toBe("khsupplier");
     expect(config.services.purchaseOrder).toBe("khpurchaseorder");
     expect(config.services.customerContract).toBe("khcontract");
-    expect(config.services.openItemsArService).toBe("fin_receivablesar_analytics.svc");
+    expect(config.services.openItemsArService).toBe("ana_businessanalytics_analytics.svc");
     expect(config.services.openItemsArReport).toBe("FINGLAU08_Q0002");
     expect(config.host).toBeUndefined();
     expect(config.username).toBeUndefined();
@@ -52,6 +52,11 @@ describe("config parsing", () => {
     expect(config.services.customerContract).toBe("bydmcp_customercontract_ro");
     expect(requireTenant(config).host).toBe("my123456-sso.sapbydesign.com");
     expect(requireFinancials(config)).toEqual({ companyId: "2000", setOfBooks: "1000" });
+    expect(financialsConfigured(parseConfig({ BYD_COMPANY_ID: "2000" }))).toBe(true);
+    expect(requireFinancials(parseConfig({ BYD_COMPANY_ID: "2000" }))).toEqual({
+      companyId: "2000",
+      setOfBooks: undefined,
+    });
   });
 
   it("does not leak the password in the public config view", () => {

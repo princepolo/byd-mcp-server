@@ -52,7 +52,7 @@ export function parseConfig(env: NodeJS.Dict<string> = process.env): BydConfig {
       purchaseOrder: optionalValue(env.BYD_SERVICE_PURCHASE_ORDER) ?? "khpurchaseorder",
       customerContract: optionalValue(env.BYD_SERVICE_CUSTOMER_CONTRACT) ?? "khcontract",
       openItemsArService:
-        optionalValue(env.BYD_OPEN_ITEMS_AR_SERVICE) ?? "fin_receivablesar_analytics.svc",
+        optionalValue(env.BYD_OPEN_ITEMS_AR_SERVICE) ?? "ana_businessanalytics_analytics.svc",
       openItemsArReport: optionalValue(env.BYD_OPEN_ITEMS_AR_REPORT) ?? "FINGLAU08_Q0002",
     },
     httpHost: optionalValue(env.HOST) ?? "127.0.0.1",
@@ -65,7 +65,7 @@ export function tenantConfigured(config: BydConfig): boolean {
 }
 
 export function financialsConfigured(config: BydConfig): boolean {
-  return Boolean(config.companyId && config.setOfBooks);
+  return Boolean(config.companyId);
 }
 
 export function requireTenant(config: BydConfig): {
@@ -87,12 +87,10 @@ export function requireTenant(config: BydConfig): {
 
 export function requireFinancials(config: BydConfig): {
   companyId: string;
-  setOfBooks: string;
+  setOfBooks: string | undefined;
 } {
-  if (!config.companyId || !config.setOfBooks) {
-    throw new ConfigError(
-      "AR open items require BYD_COMPANY_ID and BYD_SET_OF_BOOKS.",
-    );
+  if (!config.companyId) {
+    throw new ConfigError("AR open items require BYD_COMPANY_ID.");
   }
   return {
     companyId: config.companyId,

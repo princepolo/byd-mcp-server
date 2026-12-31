@@ -3,27 +3,18 @@ import { requireFinancials, requireTenant } from "../config.js";
 import type { ODataClient } from "../odata/client.js";
 import { analyticsQueryUrl, eqFilter } from "../odata/urls.js";
 
+// Small characteristic + key-figure set from RPFINGLAU08_Q0002 $metadata.
+// The report rejects an unbounded drill-down with TOO_MANY_DRILL_DOWN_OBJECTS.
 export const AR_OPEN_ITEM_SELECT = [
   "CBUS_PART_UUID",
   "TBUS_PART_UUID",
-  "FCCRL_CURRLIT",
   "CCOMPANY_UUID",
   "TCOMPANY_UUID",
-  "CIM_DUN_LEVEL",
-  "CSP_CDT_M_DATE",
-  "CSP_CDT_F_DATE",
-  "FCOPEN_CURRLIT",
-  "CFISCAL_YEAR_ID",
-  "CACC_PERIOD_ID",
-  "CPOSTING_DATE",
-  "COED_PARTNER_C",
-  "COED_REF_F_ID",
-  "COED_OBJ_TC_C",
-  "TOED_OBJ_TC_C",
-  "COED_CREA_DATE",
   "CIM_OP_IT_STAT",
   "TIM_OP_IT_STAT",
-  "KCCRL_CURRLIT",
+  "CPOSTING_DATE",
+  "COED_REF_F_ID",
+  "CSP_CDT_F_DATE",
   "KCOPEN_CURRLIT",
   "RCOPEN_CURRLIT",
 ];
@@ -38,14 +29,18 @@ export interface OpenItemsQuery {
 export function buildArOpenItemsFilter(config: BydConfig, query: OpenItemsQuery): string {
   const { companyId, setOfBooks } = requireFinancials(config);
   const keyDate = normalizeKeyDate(query.keyDate);
-  const partner = query.customerId ? eqFilter("COED_PARTNER_C", query.customerId) : "COED_PARTNER_C eq '*'";
-  return [
+  const filters = [
     eqFilter("PARA_COMPANY", companyId),
-    eqFilter("PARA_SETOFBKS", setOfBooks),
     "PARA_IM_SUB_TYPE_C eq '1'",
     `PARA_KEYDATE eq datetime'${keyDate}'`,
-    partner,
-  ].join(" and ");
+  ];
+  if (setOfBooks) {
+    filters.splice(1, 0, eqFilter("PARA_SETOFBKS", setOfBooks));
+  }
+  if (query.customerId) {
+    filters.push(eqFilter("PARA_CUSTOMER", query.customerId));
+  }
+  return filters.join(" and ");
 }
 
 export async function listArOpenItems(
@@ -64,7 +59,7 @@ export async function listArOpenItems(
       top: query.top,
       skip: query.skip,
       inlineCount: true,
-      orderby: "COED_PARTNER_C desc",
+      orderby: "CBUS_PART_UUID desc",
       language: config.language,
     },
   );

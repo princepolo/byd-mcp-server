@@ -25,7 +25,7 @@ The sample XML in [`odata/`](odata/README.md) is still **writable in ByD**. A GE
 - MCP `tools/list` and `health_check` configuration reporting
 - GET-only guard, config parsing, and OData URL building
 
-Live reads need the tenant hostname, a dedicated business user, and for AR tools the company ID and set of books. This repository does not contain credentials and does not call a live tenant.
+Live reads need the tenant hostname, a dedicated business user, and for AR tools the company ID. Set of books is sent only when `BYD_SET_OF_BOOKS` is configured. This repository does not contain credentials and does not call a live tenant.
 
 ## Quick start
 

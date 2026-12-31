@@ -116,12 +116,12 @@ export function createBydMcpServer(config: BydConfig, client = new ODataClient(c
     "list_ar_open_items",
     {
       description:
-        "List accounts-receivable open items from analytics report FINGLAU08_Q0002. Requires company and set of books. AP open items are out of scope.",
+        "List accounts-receivable open items from analytics report FINGLAU08_Q0002. Requires company. Set of books is sent only when BYD_SET_OF_BOOKS is configured. AP open items are out of scope.",
       inputSchema: z.object({
         customerId: z
           .string()
           .optional()
-          .describe("Optional customer / partner ID. Maps to COED_PARTNER_C; confirm on the tenant."),
+          .describe("Optional customer ID. Maps to PARA_CUSTOMER on the AR open-items report."),
         keyDate: z.string().optional().describe("As-of date, YYYY-MM-DD. Defaults to today."),
         ...pageFields,
       }),

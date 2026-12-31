@@ -45,7 +45,7 @@ Customer accounts in this server means **both**:
 
 | Tool | Inputs | ByD read |
 | --- | --- | --- |
-| `list_ar_open_items` | `customerId?`, `keyDate?`, `top?`, `skip?` | `RPFINGLAU08_Q0002QueryResults` with company, set of books, subtype `1`, and key date |
+| `list_ar_open_items` | `customerId?`, `keyDate?`, `top?`, `skip?` | `RPFINGLAU08_Q0002QueryResults` with a fixed `$select`, company, subtype `1`, and key date. Set of books is added only when `BYD_SET_OF_BOOKS` is set. |
 
 AP open items are out of scope for v1.
 
@@ -60,6 +60,6 @@ AP open items are out of scope for v1.
 
 - Which customer accounts match InternalID 1000?
 - Show purchase order 450001 and its items.
-- List AR open items for company and set of books as of today.
+- List AR open items for the configured company as of today.
 - Which receivables customer accounts currently have open items?
 - Which customer contracts belong to buyer EXT12345679?
