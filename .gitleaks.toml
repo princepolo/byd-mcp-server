@@ -1,0 +1,22 @@
+title = "byd-mcp-server"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "sap-byd-tenant-hostname"
+description = "SAP Business ByDesign tenant hostname"
+regex = '''(?i)\bmy[0-9]{6}(?:-sso)?\.sapbydesign\.com\b'''
+keywords = ["sapbydesign.com"]
+
+[allowlist]
+description = "Documented placeholder hosts, fake test secrets, and SAP sample XML"
+regexes = [
+  '''(?i)my123456(?:-sso)?\.sapbydesign\.com''',
+  '''not-a-real-secret''',
+  '''super-secret''',
+]
+paths = [
+  '''(^|/)\.env\.example$''',
+  '''(^|/)odata/.*\.xml$''',
+]

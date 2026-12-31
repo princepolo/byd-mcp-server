@@ -45,7 +45,7 @@ Customer accounts in this server means **both**:
 
 | Tool | Inputs | ByD read |
 | --- | --- | --- |
-| `list_ar_open_items` | `customerId?`, `keyDate?`, `top?`, `skip?` | `RPFINGLAU08_Q0002QueryResults` with a fixed `$select`, company, subtype `1`, and key date. Set of books is added only when `BYD_SET_OF_BOOKS` is set. |
+| `list_ar_open_items` | `customerId?`, `keyDate?`, `top?`, `skip?` | `RPFINGLAU08_Q0002QueryResults` with a fixed `$select`, subtype `1`, and key date. Company and set of books are added only when `BYD_COMPANY_ID` and `BYD_SET_OF_BOOKS` are set. |
 
 AP open items are out of scope for v1.
 

@@ -53,8 +53,8 @@ describe("config parsing", () => {
     expect(requireTenant(config).host).toBe("my123456-sso.sapbydesign.com");
     expect(requireFinancials(config)).toEqual({ companyId: "2000", setOfBooks: "1000" });
     expect(financialsConfigured(parseConfig({ BYD_COMPANY_ID: "2000" }))).toBe(true);
-    expect(requireFinancials(parseConfig({ BYD_COMPANY_ID: "2000" }))).toEqual({
-      companyId: "2000",
+    expect(requireFinancials(parseConfig({}))).toEqual({
+      companyId: undefined,
       setOfBooks: undefined,
     });
   });
@@ -76,9 +76,12 @@ describe("config parsing", () => {
     expect(() => parseConfig({ BYD_HOST: "my123456.sapbydesign.com/sap/byd" })).toThrow(ConfigError);
   });
 
-  it("requires tenant and financial settings when a live read needs them", () => {
+  it("requires tenant settings when a live read needs them", () => {
     const config = parseConfig({});
     expect(() => requireTenant(config)).toThrow(/BYD_HOST/);
-    expect(() => requireFinancials(config)).toThrow(/BYD_COMPANY_ID/);
+    expect(requireFinancials(config)).toEqual({
+      companyId: undefined,
+      setOfBooks: undefined,
+    });
   });
 });

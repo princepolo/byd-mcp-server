@@ -104,4 +104,14 @@ describe("OData URL building", () => {
     expect(filter).not.toContain("PARA_SETOFBKS");
     expect(filter).not.toContain("PARA_CUSTOMER");
   });
+
+  it("omits the company filter when BYD_COMPANY_ID is not set", () => {
+    const filter = buildArOpenItemsFilter(parseConfig({}), {
+      keyDate: "2026-12-31",
+    });
+    expect(filter).not.toContain("PARA_COMPANY");
+    expect(filter).not.toContain("PARA_SETOFBKS");
+    expect(filter).toContain("PARA_IM_SUB_TYPE_C eq '1'");
+    expect(filter).toContain("PARA_KEYDATE eq datetime'2026-12-31T00:00:00'");
+  });
 });

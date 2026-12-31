@@ -1,0 +1,10 @@
+---
+description: Keep tenant secrets out of this public repository
+alwaysApply: true
+---
+
+Do not commit tenant hostnames, usernames, passwords, or other tenant secrets.
+
+Keep those values only in a local `.env` file or a secret store. Do not put them in committed files, pull request text, logs, or scanner config.
+
+If gitleaks needs extra tenant-value patterns, load them from the GitHub Actions secret `GITLEAKS_TENANT_CONFIG` or the untracked file `.gitleaks-tenant.toml`. Do not commit that list.

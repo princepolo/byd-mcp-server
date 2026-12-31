@@ -86,12 +86,9 @@ export function requireTenant(config: BydConfig): {
 }
 
 export function requireFinancials(config: BydConfig): {
-  companyId: string;
+  companyId: string | undefined;
   setOfBooks: string | undefined;
 } {
-  if (!config.companyId) {
-    throw new ConfigError("AR open items require BYD_COMPANY_ID.");
-  }
   return {
     companyId: config.companyId,
     setOfBooks: config.setOfBooks,

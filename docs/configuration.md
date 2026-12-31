@@ -1,6 +1,6 @@
 # Configuration
 
-The server reads configuration from environment variables only. Copy [`.env.example`](../.env.example) to `.env` for local use. Do not commit `.env` or real passwords.
+The server reads configuration from environment variables only. Copy [`.env.example`](../.env.example) to `.env` for local use. Do not commit `.env`, real passwords, or other tenant values. See [AGENTS.md](../AGENTS.md).
 
 ## Required for live ByD reads
 
@@ -10,16 +10,11 @@ The server reads configuration from environment variables only. Copy [`.env.exam
 | `BYD_USERNAME` | Dedicated ByD business user. |
 | `BYD_PASSWORD` | Password for that user. |
 
-## Required for AR open items and receivables accounts
-
-| Variable | Purpose |
-| --- | --- |
-| `BYD_COMPANY_ID` | Company ID used as `PARA_COMPANY`. Partner-demo `1000` is not a default. |
-
 ## Optional for AR open items
 
 | Variable | Purpose |
 | --- | --- |
+| `BYD_COMPANY_ID` | Company ID used as `PARA_COMPANY` when configured. Without it, the open-items query does not filter by company. Partner-demo `1000` is not a default. |
 | `BYD_SET_OF_BOOKS` | Set of books used as `PARA_SETOFBKS` when configured. Leave empty rather than inventing a value. Partner-demo `7000` is not a default. Report `$metadata` still marks `PARA_SETOFBKS` mandatory, so an empty result can mean the tenant needs this value. |
 
 ## Access mode and service names

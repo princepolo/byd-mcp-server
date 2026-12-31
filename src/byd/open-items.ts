@@ -29,14 +29,15 @@ export interface OpenItemsQuery {
 export function buildArOpenItemsFilter(config: BydConfig, query: OpenItemsQuery): string {
   const { companyId, setOfBooks } = requireFinancials(config);
   const keyDate = normalizeKeyDate(query.keyDate);
-  const filters = [
-    eqFilter("PARA_COMPANY", companyId),
-    "PARA_IM_SUB_TYPE_C eq '1'",
-    `PARA_KEYDATE eq datetime'${keyDate}'`,
-  ];
-  if (setOfBooks) {
-    filters.splice(1, 0, eqFilter("PARA_SETOFBKS", setOfBooks));
+  const filters: string[] = [];
+  if (companyId) {
+    filters.push(eqFilter("PARA_COMPANY", companyId));
   }
+  if (setOfBooks) {
+    filters.push(eqFilter("PARA_SETOFBKS", setOfBooks));
+  }
+  filters.push("PARA_IM_SUB_TYPE_C eq '1'");
+  filters.push(`PARA_KEYDATE eq datetime'${keyDate}'`);
   if (query.customerId) {
     filters.push(eqFilter("PARA_CUSTOMER", query.customerId));
   }

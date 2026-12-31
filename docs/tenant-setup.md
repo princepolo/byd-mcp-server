@@ -26,7 +26,7 @@ Those sample files are writable. See [`odata/README.md`](../odata/README.md) for
 
 Customer-contract XML is not in this repository. v1 reads the existing tenant service `khcontract` (`CustomerContractCollection`). Set `BYD_SERVICE_CUSTOMER_CONTRACT` only when a tenant uses another name.
 
-AR open items need no XML upload. Confirm the report is assigned to a work center the business user can open. The default analytics path is `ana_businessanalytics_analytics.svc`. Company ID is required. Set of books is optional in the client and is sent only when known. Do not invent a set of books.
+AR open items need no XML upload. Confirm the report is assigned to a work center the business user can open. The default analytics path is `ana_businessanalytics_analytics.svc`. Company ID and set of books are optional in the client and are sent only when known. Without `BYD_COMPANY_ID`, the query does not filter by company. Do not invent a set of books.
 
 v1 uses the separate services `khcustomer`, `khsupplier`, `khpurchaseorder`, and `khcontract`. A combined endpoint is a later release.
 
